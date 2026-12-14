@@ -218,7 +218,7 @@ pub fn use_match(cx: &App, pattern: &str) -> Option<Match> {
   })
 }
 
-#[cfg(all(test, any(feature = "gpui", feature = "test-support")))]
+#[cfg(test)]
 pub mod tests {
   use super::{
     use_match, use_matches, use_navigate, use_navigation_type, use_pattern, use_search_params, use_set_search_params,

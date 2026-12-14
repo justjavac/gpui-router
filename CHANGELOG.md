@@ -6,6 +6,19 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Breaking
+
+- Upgrade to `gpui` 0.3 and remove the `gpui-pre` dependency and the `gpui` /
+  `gpui-pre` backend-selection features. GPUI is now an unconditional dependency.
+- Raise the minimum supported Rust version to 1.100 for stable APIs used by
+  GPUI 0.3's dependencies.
+- Remove `macos-blade` and `runtime_shaders`, which GPUI 0.3 no longer exposes.
+  Forward `screen-capture` to GPUI's feature of the same name.
+- Start examples with `gpui_platform::application()` and use asynchronous
+  window creation, as required by GPUI 0.3.
+- Remove the `gpui-kit-compat` test harness and its CI workflow, which depended
+  on the retired `gpui-pre` backend.
+
 ### Fixed
 
 - A `Redirect` navigated while its window was being laid out, where

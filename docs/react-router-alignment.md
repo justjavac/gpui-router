@@ -238,8 +238,8 @@ Rules for behaviour that only exists inside a frame:
 2. Behaviour the crate claims to share with React Router is verified against the
    documented behaviour, not against the implementation's current output; the
    parity matrix below lists where each one lives.
-3. `cargo test` on both backends, `cargo clippy -- -D warnings` and the
-   `gpui-kit` workflow are the gates. A feature is not done while a job is red.
+3. `cargo test`, `cargo clippy -- -D warnings` and the `build` workflow are the
+   gates. A feature is not done while a job is red.
 
 | React Router behaviour | Covered by |
 | --- | --- |

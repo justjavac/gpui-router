@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/gpui-kit-compat", "crates/router", "crates/router-macros"]
+members = ["crates/router", "crates/router-macros"]
 default-members = ["crates/router"]
 
 [workspace.package]
@@ -9,9 +9,9 @@ homepage = "https://github.com/justjavac/gpui-router"
 repository = "https://github.com/justjavac/gpui-router"
 license = "MIT"
 edition = "2024"
-# Floor for the whole workspace: the highest `rust-version` declared by the
-# resolved dependency tree of `gpui-router` (see RELEASING.md).
-rust-version = "1.88"
+# Floor for the whole workspace, including APIs used by GPUI's dependencies
+# (see RELEASING.md).
+rust-version = "1.100"
 readme = "README.md"
 publish = false
 
@@ -21,10 +21,8 @@ publish = false
 gpui-router = { path = "crates/router", version = "0.7.0" }
 gpui-router-macros = { path = "crates/router-macros", version = "0.4.0" }
 hashbrown = "0.16.0"
-gpui = "0.2.1"
-# The explicit `package` rename keeps this dependency's extern name at `gpui_pre`.
-# Without it Cargo uses the library name, which is also `gpui` for this crate.
-gpui-pre = { package = "gpui-pre", version = "0.3.6" }
+gpui = "0.3"
+gpui_platform = "0.3"
 proc-macro2 = "1.0.105"
 quote = "1.0.43"
 smallvec = "1.15.1"

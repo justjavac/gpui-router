@@ -179,14 +179,6 @@ impl Element for RoutesScope {
   }
 }
 
-impl IntoElement for RoutesScope {
-  type Element = Self;
-
-  fn into_element(self) -> Self::Element {
-    self
-  }
-}
-
 impl RenderOnce for Routes {
   fn render(self, window: &mut Window, cx: &mut App) -> impl IntoElement {
     let window_id = window.window_handle().window_id();

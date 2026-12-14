@@ -7,7 +7,7 @@ has to exist before the router can even be packaged.
 
 ## Checklist
 
-1. `main` is green (`build` and `gpui-kit` workflows), the working tree is clean and `CHANGELOG.md` has an `Unreleased` entry for the change.
+1. `main` is green (`build` workflow), the working tree is clean and `CHANGELOG.md` has an `Unreleased` entry for the change.
 2. Decide the version — features and swallowed panics get a minor bump, fixes a patch bump.
 3. Bump `crates/router/Cargo.toml` (and `crates/router-macros/Cargo.toml` when the macros changed), plus the matching `[workspace.dependencies]` versions, then run `cargo check --locked` so `Cargo.lock` records the new versions.
 4. Move the changelog entries from `Unreleased` into the new version and commit: `chore: release X.Y.Z`.
@@ -27,7 +27,7 @@ has to exist before the router can even be packaged.
    gh release create vX.Y.Z --title "vX.Y.Z" --notes-file notes.md
    ```
 
-7. Verify the published pair from outside the workspace — a scratch crate that depends on the released version, in both backends when relevant:
+7. Verify the published pair from outside the workspace — a scratch crate that depends on the released version:
 
    ```sh
    cargo new --lib /tmp/release-check && cd /tmp/release-check
@@ -37,8 +37,7 @@ has to exist before the router can even be packaged.
 
 ## Notes
 
-- `crates/gpui-kit-compat` is `publish = false`; it exists so the `gpui-pre` backend and the `IntoLayout` derive stay covered by CI.
 - The publish step in `.github/workflows/build.yml` is commented out on purpose: releases are cut by hand, so the checklist above is the process.
-- `gpui-kit` pins `gpui-pre` with an exact version while `gpui-router` requires it with a caret. Both have to resolve to the same 0.3.x release; a new `gpui-pre` minor line needs a follow-up `gpui-router` release.
-- `rust-version = "1.88"` is the highest `rust-version` declared in the resolved dependency tree of `gpui-router`; the `msrv` job in `.github/workflows/build.yml` checks it.
-- The matcher cache can be measured on demand: `cargo test --release --features runtime_shaders -- --ignored --nocapture`.
+- Applications and `gpui-router` must resolve to the same `gpui` 0.3 release.
+- `rust-version = "1.100"` covers the stable APIs used by GPUI 0.3 and its dependencies, including `str::trim_prefix` in `gpui-macros`; the `msrv` job in `.github/workflows/build.yml` checks it.
+- The matcher cache can be measured on demand: `cargo test --release -- --ignored --nocapture`.
