@@ -39,5 +39,5 @@ has to exist before the router can even be packaged.
 
 - The publish step in `.github/workflows/build.yml` is commented out on purpose: releases are cut by hand, so the checklist above is the process.
 - Applications and `gpui-router` must resolve to the same `gpui` 0.3 release.
-- `rust-version = "1.100"` covers the stable APIs used by GPUI 0.3 and its dependencies, including `str::trim_prefix` in `gpui-macros`; the `msrv` job in `.github/workflows/build.yml` checks it.
+- The crates declare no `rust-version`, matching GPUI 0.3. Rust 1.100 is the de-facto floor because `gpui-macros` expands `str::trim_prefix`, stabilized in 1.100; the `msrv` job in `.github/workflows/build.yml` keeps checking that toolchain.
 - The matcher cache can be measured on demand: `cargo test --release -- --ignored --nocapture`.

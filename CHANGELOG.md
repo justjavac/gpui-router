@@ -6,6 +6,13 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.8.1] - 2026-12-14
+
+### Changed
+
+- Drop the declared `rust-version` to match GPUI 0.3, which declares none. Rust 1.100 remains the de-facto minimum because `gpui-macros` expands `str::trim_prefix`, stabilized in 1.100.
+- Upgrade dependencies: `matchit` 0.9, `syn` 3, `hashbrown` 0.17, `smallvec` 1.16, `quote` 1.0.47 and `proc-macro2` 1.0.107.
+
 ## [0.8.0] - 2026-12-14
 
 ### Breaking
@@ -146,7 +153,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 [#47]: https://github.com/justjavac/gpui-router/pull/47
 [#48]: https://github.com/justjavac/gpui-router/pull/48
 
-[Unreleased]: https://github.com/justjavac/gpui-router/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/justjavac/gpui-router/compare/v0.8.1...HEAD
+[0.8.1]: https://github.com/justjavac/gpui-router/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/justjavac/gpui-router/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/justjavac/gpui-router/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/justjavac/gpui-router/compare/v0.5.0...v0.6.0

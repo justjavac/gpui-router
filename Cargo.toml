@@ -9,21 +9,18 @@ homepage = "https://github.com/justjavac/gpui-router"
 repository = "https://github.com/justjavac/gpui-router"
 license = "MIT"
 edition = "2024"
-# Floor for the whole workspace, including APIs used by GPUI's dependencies
-# (see RELEASING.md).
-rust-version = "1.100"
 readme = "README.md"
 publish = false
 
 [workspace.dependencies]
 # Path dependencies need an explicit version so `cargo package`/`cargo publish`
 # can resolve them from crates.io.
-gpui-router = { path = "crates/router", version = "0.8.0" }
+gpui-router = { path = "crates/router", version = "0.8.1" }
 gpui-router-macros = { path = "crates/router-macros", version = "0.4.0" }
-hashbrown = "0.16.0"
+hashbrown = "0.17.2"
 gpui = "0.3"
 gpui_platform = "0.3"
-proc-macro2 = "1.0.105"
-quote = "1.0.43"
-smallvec = "1.15.1"
-syn = "2.0.110"
+proc-macro2 = "1.0.107"
+quote = "1.0.47"
+smallvec = "1.16.6"
+syn = "3.0.10"

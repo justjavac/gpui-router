@@ -1,6 +1,6 @@
 [package]
 name = "gpui-router"
-version = "0.8.0"
+version = "0.8.1"
 description = "A router for GPUI App."
 keywords = ["gpui", "router", "ui", "framework"]
 categories = ["gui"]
@@ -9,7 +9,6 @@ repository.workspace = true
 authors.workspace = true
 license.workspace = true
 edition.workspace = true
-rust-version.workspace = true
 readme.workspace = true
 publish = true
 documentation = "https://docs.rs/gpui-router"
@@ -22,7 +21,7 @@ doctest = false
 gpui.workspace = true
 gpui-router-macros.workspace = true
 hashbrown.workspace = true
-matchit = "0.8.6"
+matchit = "0.9.2"
 smallvec.workspace = true
 
 [dev-dependencies]
