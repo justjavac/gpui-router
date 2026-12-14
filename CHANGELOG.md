@@ -6,6 +6,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-14
+
 ### Breaking
 
 - Upgrade to `gpui` 0.3 and remove the `gpui-pre` dependency and the `gpui` /
@@ -144,7 +146,8 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 [#47]: https://github.com/justjavac/gpui-router/pull/47
 [#48]: https://github.com/justjavac/gpui-router/pull/48
 
-[Unreleased]: https://github.com/justjavac/gpui-router/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/justjavac/gpui-router/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/justjavac/gpui-router/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/justjavac/gpui-router/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/justjavac/gpui-router/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/justjavac/gpui-router/compare/v0.4.1...v0.5.0

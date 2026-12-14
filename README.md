@@ -58,7 +58,7 @@ features have been removed; applications use `gpui` directly:
 ```toml
 gpui = "0.3"
 gpui_platform = { version = "0.3", features = ["font-kit", "wayland", "x11", "runtime_shaders"] }
-gpui-router = "0.7"
+gpui-router = "0.8"
 ```
 
 The `font-kit`, `wayland`, `x11`, `screen-capture`, `inspector`, `leak-detection`
