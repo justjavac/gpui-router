@@ -52,64 +52,41 @@ becomes passing an entity instead.
 
 ## GPUI versions
 
-`gpui-router` builds against either GPUI release line, selected by a feature:
-
-| Feature | GPUI crate | Use it for |
-| --- | --- | --- |
-| `gpui` (default) | [`gpui`](https://crates.io/crates/gpui) 0.2.x | Applications that depend on GPUI directly |
-| `gpui-pre` | [`gpui-pre`](https://crates.io/crates/gpui-pre) 0.3.x | Applications built with [`gpui-kit`](https://crates.io/crates/gpui-kit) |
+`gpui-router` requires GPUI 0.3 and Rust 1.100 or newer. The `gpui-pre` dependency and backend-selection
+features have been removed; applications use `gpui` directly:
 
 ```toml
-# Plain GPUI application
+gpui = "0.3"
+gpui_platform = { version = "0.3", features = ["font-kit", "wayland", "x11", "runtime_shaders"] }
 gpui-router = "0.7"
-
-# gpui-kit application, which re-exports GPUI as `gpui_kit::*`
-gpui-router = { version = "0.7", default-features = false, features = ["gpui-pre"] }
 ```
 
-Both backends expose the same router API; only the GPUI types behind it change.
-`gpui-kit` pins an exact `gpui-pre` release, so both crates have to resolve to
-the same 0.3.x version, otherwise Cargo compiles two copies of GPUI and route
-elements no longer type-check.
+The `font-kit`, `wayland`, `x11`, `screen-capture`, `inspector`, `leak-detection`
+and `test-support` features forward directly to GPUI. `macos-blade` and
+`runtime_shaders` have been removed because GPUI 0.3 no longer exposes them.
 
-Enable exactly one backend: the choice applies to a whole build graph, so the
-members of one workspace cannot mix backends, and `--all-features` fails with a
-`compile_error!` instead of silently mixing GPUI types.
+Derive macros expand through `gpui_router::__private::gpui`, so applications
+using a re-export of GPUI do not need a dependency literally named `gpui`.
+All GPUI types in the application must come from the same `gpui` 0.3 release.
 
-Feature passthroughs follow the enabled backend through weak `dep?/feature`
-references. `font-kit`, `macos-blade` and `runtime_shaders` only exist on the
-0.2.x line: on `gpui-pre` they are no-ops, because `font-kit` is part of that
-crate's default features and `runtime_shaders` belongs to the platform crate
-that `gpui-kit` selects for you.
+Native applications start with `gpui_platform::application()` and open windows
+asynchronously. The examples enable `runtime_shaders` on `gpui_platform` so
+macOS builds do not require the Xcode Metal compiler.
 
-On macOS, GPUI 0.2.x compiles its Metal shaders at build time with `xcrun metal`.
-Machines with only the CommandLineTools installed (no full Xcode) need
-
-```toml
-gpui-router = { version = "0.7", features = ["runtime_shaders"] }
-```
-
-which stitches the shaders for runtime compilation instead.
-
-`gpui-kit` applications only need `gpui-kit` and `gpui-router`: derive macros
-expand through `gpui_router::__private::gpui`, so a crate named `gpui` is not
-required. The bundled examples bootstrap GPUI directly and therefore build on
-the default backend only.
-
-The GPUI test harness used by this crate (`gpui::test`, `TestAppContext`) needs
-the backend's `test-support` feature, which the 0.2.x dev-dependency enables by
-default. Without it the backend-specific tests are skipped:
+The dev-dependency enables GPUI's `test-support` feature, so the full router
+test suite runs with either default features or `--no-default-features`:
 
 ```sh
-cargo test                                                          # default backend, all tests
-cargo test --no-default-features --features gpui-pre,test-support   # gpui-kit backend, all tests
+cargo test
+cargo test --no-default-features
 ```
 
 ## Usage
 
 ```rust
 use gpui::prelude::*;
-use gpui::{App, Application, Context, Window, WindowOptions, div};
+use gpui::{App, Context, Window, WindowOptions, div};
+use gpui_platform::application;
 use gpui_router::prelude::*;
 
 struct HelloWorld {}
@@ -154,11 +131,11 @@ fn not_match() -> impl IntoElement {
 }
 
 fn main() {
-  Application::new().run(|cx: &mut App| {
+  application().run(|cx: &mut App| {
     init(cx);
     cx.activate(true);
     cx.open_window(WindowOptions::default(), |_, cx| cx.new(|_cx| HelloWorld {}))
-      .unwrap();
+      .detach_and_log_err(cx);
   });
 }
 ```

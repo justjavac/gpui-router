@@ -1,5 +1,6 @@
 use crate::init as router_init;
 use gpui::*;
+use gpui_platform::application;
 use gpui_router::*;
 
 struct Basic {}
@@ -59,10 +60,10 @@ fn not_match() -> impl IntoElement {
 }
 
 fn main() {
-  Application::new().run(|cx: &mut App| {
+  application().run(|cx: &mut App| {
     router_init(cx);
 
-    cx.on_window_closed(|cx| {
+    cx.on_window_closed(|cx, _window_id| {
       if cx.windows().is_empty() {
         cx.quit();
       }
@@ -71,6 +72,6 @@ fn main() {
 
     cx.activate(true);
     cx.open_window(WindowOptions::default(), |_, cx| cx.new(|_cx| Basic {}))
-      .unwrap();
+      .detach_and_log_err(cx);
   });
 }

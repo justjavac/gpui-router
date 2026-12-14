@@ -79,13 +79,16 @@ jobs:
         run: cargo fmt --all -- --check
 
       - name: Run cargo check
-        run: cargo check --locked
+        run: cargo check --workspace --all-targets --locked
+
+      - name: Check without default features
+        run: cargo check -p gpui-router --no-default-features --locked
 
       - name: Run cargo clippy
-        run: cargo clippy -- -D warnings
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
 
       - name: Run cargo test
-        run: cargo test --locked
+        run: cargo test --workspace --locked
 
       - name: Build release
         run: cargo build --release --locked
@@ -170,7 +173,7 @@ jobs:
               mold
 
       - name: Install the minimum supported toolchain
-        uses: dtolnay/rust-toolchain@1.88.0
+        uses: dtolnay/rust-toolchain@1.100.0
 
       - name: Cache cargo and target
         uses: Swatinem/rust-cache@v2

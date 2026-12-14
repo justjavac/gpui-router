@@ -79,14 +79,6 @@ impl Element for RouteScope {
   }
 }
 
-impl IntoElement for RouteScope {
-  type Element = Self;
-
-  fn into_element(self) -> Self::Element {
-    self
-  }
-}
-
 /// Creates a new [`Route`](crate::Route) element.
 pub fn route() -> impl IntoElement {
   Route::new()

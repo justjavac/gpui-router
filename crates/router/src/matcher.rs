@@ -453,7 +453,7 @@ mod tests {
   }
 
   /// Timing harness for the matcher cache. Run with:
-  /// `cargo test --release --features runtime_shaders -- --ignored --nocapture`
+  /// `cargo test --release -- --ignored --nocapture`
   #[test]
   #[ignore = "timing harness, run manually with --ignored --nocapture"]
   fn bench_route_matching() {

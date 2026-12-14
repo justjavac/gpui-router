@@ -1,5 +1,6 @@
 use gpui::prelude::*;
-use gpui::{App, Application, Context, Window, WindowOptions, div, rgb, white};
+use gpui::{App, Context, Window, WindowOptions, div, rgb, white};
+use gpui_platform::application;
 use gpui_router::{IntoLayout, NavLink, Outlet, Route, Routes, init as router_init, use_params};
 
 struct NestedRouter {}
@@ -119,10 +120,10 @@ fn not_match() -> impl IntoElement {
 }
 
 fn main() {
-  Application::new().run(|cx: &mut App| {
+  application().run(|cx: &mut App| {
     router_init(cx);
 
-    cx.on_window_closed(|cx| {
+    cx.on_window_closed(|cx, _window_id| {
       if cx.windows().is_empty() {
         cx.quit();
       }
@@ -131,6 +132,6 @@ fn main() {
 
     cx.activate(true);
     cx.open_window(WindowOptions::default(), |_, cx| cx.new(|_cx| NestedRouter {}))
-      .unwrap();
+      .detach_and_log_err(cx);
   });
 }
