@@ -258,6 +258,114 @@ of a struct that has an `outlet` field. See
 [examples/nested_router.rs](./crates/router/examples/nested_router.rs) for a
 complete two-level example of that style.
 
+### Using with gpui-kit
+
+[gpui-kit](https://crates.io/crates/gpui-kit) re-exports GPUI together with its component, asset, and base layers, so an application only needs `gpui-kit` and `gpui-router`:
+
+```toml
+[dependencies]
+gpui-kit = "1"
+gpui-router = "0.8"
+```
+
+Call `gpui_kit::init(cx)` before `gpui_router::init(cx)` during startup. The example below uses gpui-kit components (`Label`, `Button`) and assets while keeping the router API unchanged:
+
+```rust
+use gpui_kit::component::{
+  button::{Button, ButtonVariants},
+  label::Label,
+};
+use gpui_kit::*;
+use gpui_router::prelude::*;
+
+struct HelloWorld {}
+
+impl Render for HelloWorld {
+  fn render(&mut self, _window: &mut Window, _cx: &mut Context<Self>) -> impl IntoElement {
+    Routes::new()
+      .basename("/")
+      .child(
+        Route::new()
+          .path("/")
+          .element(|_, _| layout())
+          .children(vec![
+            Route::new().index().element(|_, _| home()),
+            Route::new().path("about").element(|_, _| about()),
+            Route::new().path("dashboard").element(|_, _| dashboard()),
+            Route::new().path("{*not_match}").element(|_, _| not_match()),
+          ]),
+      )
+  }
+}
+
+fn layout() -> impl IntoElement {
+  div()
+    .flex()
+    .flex_col()
+    .gap_4()
+    .size_full()
+    .p_4()
+    .child(Label::new("GPUI Router Example"))
+    .child(
+      div()
+        .flex()
+        .gap_4()
+        .child(NavLink::new().to("/").child(Label::new("Home")))
+        .child(NavLink::new().to("/about").child(Label::new("About")))
+        .child(NavLink::new().to("/dashboard").child(Label::new("Dashboard")))
+        .child(NavLink::new().to("/nothing-here").child(Label::new("Not Match"))),
+    )
+    .child(Outlet::new())
+}
+
+fn home() -> impl IntoElement {
+  div()
+    .flex()
+    .flex_col()
+    .items_start()
+    .gap_2()
+    .child(Label::new("Home"))
+    .child(
+      Button::new("go-about")
+        .primary()
+        .label("Go to About")
+        .on_click(|_, window, cx| {
+          use_navigate(window, cx).push("/about");
+        }),
+    )
+}
+
+fn about() -> impl IntoElement {
+  Label::new("About")
+}
+
+fn dashboard() -> impl IntoElement {
+  Label::new("Dashboard")
+}
+
+fn not_match() -> impl IntoElement {
+  div()
+    .flex()
+    .flex_col()
+    .gap_2()
+    .child(Label::new("Nothing to see here!"))
+    .child(NavLink::new().to("/").child(Label::new("Go to the home page")))
+}
+
+fn main() {
+  application().with_assets(assets::Assets).run(|cx| {
+    gpui_kit::init(cx);
+    gpui_router::init(cx);
+    cx.activate(true);
+
+    open_window(WindowOptions::default(), cx, |_, cx| {
+      cx.new(|_| HelloWorld {})
+    })
+    .detach_and_log_err(cx);
+  });
+}
+```
+
 ## Examples
 
 See the [examples](./crates/router/examples) folder for more usage examples.
